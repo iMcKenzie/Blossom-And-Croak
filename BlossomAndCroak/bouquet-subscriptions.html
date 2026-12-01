@@ -149,7 +149,7 @@
                 Bouquet Subscriptions
             </h1>
             <p class="text-lg text-gray-600 leading-relaxed font-light max-w-2xl mx-auto mb-6">
-                Three Fridays of farm-fresh flowers, cut at their peak and gathered into a bouquet just for you.
+                Farm-fresh flowers on Fridays, cut at their peak and gathered into a bouquet just for you.
                 Treat yourself, or surprise someone you love.
             </p>
             <span
@@ -232,7 +232,7 @@
                     <div class="space-y-4 mb-8">
                         <div class="flex items-start gap-4">
                             <i data-lucide="calendar" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
-                            <p class="text-gray-600 font-light">3 bouquets, one every other Friday in July and August</p>
+                            <p class="text-gray-600 font-light">4 bouquets, one every other Friday in July and August</p>
                         </div>
                         <div class="flex items-start gap-4">
                             <i data-lucide="flower" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
@@ -251,11 +251,11 @@
                     <div class="mt-auto">
                         <div class="grid grid-cols-2 border-t border-farm-green/10 pt-6 mb-6 text-center">
                             <div>
-                                <p class="font-serif text-3xl italic text-farm-green">$110</p>
+                                <p class="font-serif text-3xl italic text-farm-green">$145</p>
                                 <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Farm pickup</p>
                             </div>
                             <div class="border-l border-farm-green/10">
-                                <p class="font-serif text-3xl italic text-farm-green">$140</p>
+                                <p class="font-serif text-3xl italic text-farm-green">$185</p>
                                 <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Delivery</p>
                             </div>
                         </div>
@@ -427,11 +427,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="flex items-center gap-3 p-4 border border-farm-green/20 cursor-pointer hover:border-farm-accent">
                             <input type="radio" name="method" value="pickup" class="accent-farm-green w-4 h-4">
-                            <span class="text-gray-700">Farm pickup <span class="text-gray-400 text-sm">· $110</span></span>
+                            <span class="text-gray-700">Farm pickup <span id="price-pickup" class="text-gray-400 text-sm"></span></span>
                         </label>
                         <label class="flex items-center gap-3 p-4 border border-farm-green/20 cursor-pointer hover:border-farm-accent">
                             <input type="radio" name="method" value="delivery" class="accent-farm-green w-4 h-4">
-                            <span class="text-gray-700">Delivery <span class="text-gray-400 text-sm">· $140</span></span>
+                            <span class="text-gray-700">Delivery <span id="price-delivery" class="text-gray-400 text-sm"></span></span>
                         </label>
                     </div>
                     <div id="delivery-fields" class="hidden mt-4 p-6 bg-farm-light/60 space-y-4">
@@ -562,17 +562,27 @@
         const $ = (id) => document.getElementById(id);
         const checked = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
 
+        const PRICES = {
+            peony: { pickup: '$110', delivery: '$140' },
+            summer: { pickup: '$145', delivery: '$185' },
+        };
+
         function choosePlan(plan) {
             const radio = document.querySelector(`input[name="plan"][value="${plan}"]`);
             if (radio) radio.checked = true;
+            toggleSections();
         }
 
         function toggleSections() {
             $('gift-fields').classList.toggle('hidden', checked('gift') !== 'yes');
             $('delivery-fields').classList.toggle('hidden', checked('method') !== 'delivery');
+            const p = PRICES[checked('plan')];
+            $('price-pickup').textContent = p ? `· ${p.pickup}` : '';
+            $('price-delivery').textContent = p ? `· ${p.delivery}` : '';
         }
-        document.querySelectorAll('input[name="gift"], input[name="method"]')
+        document.querySelectorAll('input[name="gift"], input[name="method"], input[name="plan"]')
             .forEach((el) => el.addEventListener('change', toggleSections));
+        toggleSections();
 
         function showError(message) {
             const el = $('form-error');

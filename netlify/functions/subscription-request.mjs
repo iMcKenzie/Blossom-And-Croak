@@ -4,7 +4,10 @@ const PLANS = {
   peony: "Peony Subscription (June)",
   summer: "Summer Bouquet Subscription (July & August)",
 };
-const PRICES = { pickup: "$110 (farm pickup)", delivery: "$140 (delivery)" };
+const PRICES = {
+  peony: { pickup: "$110 (farm pickup)", delivery: "$140 (delivery)" },
+  summer: { pickup: "$145 (farm pickup)", delivery: "$185 (delivery)" },
+};
 const HEARD_FROM = ["Instagram", "Facebook", "Friend or family", "Google search", "Other"];
 
 export default async (req) => {
@@ -48,7 +51,7 @@ export default async (req) => {
   if (r.isGift && (!r.recipientName || !r.recipientContact)) {
     return bad("Please add the gift recipient's name and contact details.");
   }
-  if (!PRICES[r.method]) return bad("Please choose pickup or delivery.");
+  if (!PRICES[r.plan][r.method]) return bad("Please choose pickup or delivery.");
   if (r.method === "delivery" && !r.address) return bad("Please add the delivery address.");
   if (r.heardFrom && !HEARD_FROM.includes(r.heardFrom)) r.heardFrom = "Other";
   if (!r.agreed) return bad("Please confirm you agree to the fine print.");
@@ -105,7 +108,7 @@ async function notifyEmma(r) {
     `New bouquet subscription request!`,
     ``,
     `Subscription: ${PLANS[r.plan]}`,
-    `Pickup or delivery: ${PRICES[r.method]}`,
+    `Pickup or delivery: ${PRICES[r.plan][r.method]}`,
     r.method === "delivery" ? `Delivery address: ${r.address}` : null,
     r.method === "delivery" && r.instructions ? `Delivery instructions: ${r.instructions}` : null,
     ``,
@@ -160,7 +163,7 @@ async function confirmCustomer(r) {
     ``,
     `Your request:`,
     `  - ${PLANS[r.plan]}`,
-    `  - ${PRICES[r.method]}`,
+    `  - ${PRICES[r.plan][r.method]}`,
     r.isGift ? `  - A gift for ${r.recipientName}` : null,
     r.method === "pickup" ? `  - Pickup is at our farmstand, close to Codrington, on Fridays between 3pm and 6pm` : null,
     ``,
