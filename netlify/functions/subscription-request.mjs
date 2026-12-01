@@ -5,15 +5,7 @@ const PLANS = {
   summer: "Summer Bouquet Subscription (July & August)",
 };
 const PRICES = { pickup: "$110 (farm pickup)", delivery: "$140 (delivery)" };
-const HEARD_FROM = [
-  "Instagram",
-  "Facebook",
-  "Farmers' market",
-  "Friend or family",
-  "Google search",
-  "Wedding or event",
-  "Other",
-];
+const HEARD_FROM = ["Instagram", "Facebook", "Friend or family", "Google search", "Other"];
 
 export default async (req) => {
   if (req.method !== "POST") {
@@ -108,7 +100,7 @@ function sendWithResend({ to, replyTo, subject, text }) {
 }
 
 async function notifyEmma(r) {
-  const subject = `Subscription request — ${r.name} (${r.plan === "peony" ? "Peony" : "Summer"}, ${r.method})`;
+  const subject = `Subscription request: ${r.name} (${r.plan === "peony" ? "Peony" : "Summer"}, ${r.method})`;
   const text = [
     `New bouquet subscription request!`,
     ``,
@@ -163,8 +155,8 @@ async function confirmCustomer(r) {
   const text = [
     `Hi ${r.name},`,
     ``,
-    `Thank you for your bouquet subscription request — we're so happy you'd like`,
-    `to join us this season!`,
+    `Thank you for your bouquet subscription request! We're so happy you'd like`,
+    `to join us this season.`,
     ``,
     `Your request:`,
     `  - ${PLANS[r.plan]}`,
