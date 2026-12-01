@@ -6,7 +6,7 @@ const PLANS = {
 };
 const PRICES = {
   peony: { pickup: "$110 (farm pickup)", delivery: "$140 (delivery)" },
-  summer: { pickup: "$145 (farm pickup)", delivery: "$185 (delivery)" },
+  summer: { pickup: "$140 (farm pickup)", delivery: "$180 (delivery)" },
 };
 const HEARD_FROM = ["Instagram", "Facebook", "Friend or family", "Google search", "Other"];
 
