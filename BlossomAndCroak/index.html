@@ -80,7 +80,9 @@
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden xl:flex items-center space-x-5 ml-8">
+                    <a href="bouquet-subscriptions.html"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">Subscriptions</a>
                     <a href="wholesale-flowers.html"
                         class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">Wholesale
                         Flowers</a>
@@ -105,7 +107,7 @@
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <div class="xl:hidden flex items-center">
                     <button id="mobile-menu-btn" class="text-farm-green hover:text-farm-accent focus:outline-none">
                         <i data-lucide="menu" class="w-8 h-8"></i>
                     </button>
@@ -114,8 +116,11 @@
         </div>
 
         <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-farm-light border-t border-farm-green/10 absolute w-full">
+        <div id="mobile-menu" class="hidden xl:hidden bg-farm-light border-t border-farm-green/10 absolute w-full">
             <div class="px-4 pt-2 pb-8 space-y-4 flex flex-col items-center text-center">
+                <a href="bouquet-subscriptions.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">Bouquet Subscriptions</a>
                 <a href="wholesale-flowers.html"
                     class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
                     onclick="closeMenu()">Wholesale Flowers</a>
@@ -184,6 +189,26 @@
     <!-- Main Categories Grid -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-24">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Category: Bouquet Subscriptions -->
+            <a href="bouquet-subscriptions.html" id="subscriptions"
+                class="group relative overflow-hidden h-[400px] md:col-span-2 cursor-pointer bg-gray-100 scroll-mt-24 block">
+                <img src="Images/diy-bucket-blooms.jpg" alt="Farm-fresh bouquet subscriptions from Blossom and Croak flower farm, Northumberland County Ontario"
+                    class="w-full h-full object-cover image-hover-zoom filter brightness-90 group-hover:brightness-100">
+                <div
+                    class="absolute inset-0 flex flex-col items-center justify-center p-8 bg-black/20 group-hover:bg-black/10 transition-colors">
+                    <div
+                        class="bg-white/90 p-8 text-center shadow-lg transform transition-transform duration-500 group-hover:-translate-y-2 min-w-[280px] max-w-md">
+                        <i data-lucide="gift" class="w-6 h-6 mx-auto text-farm-accent mb-3"></i>
+                        <h3 class="font-serif text-3xl italic text-farm-green mb-2">A Gift for Someone Who Has Everything</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-4">Bouquet Subscriptions</p>
+                        <p
+                            class="text-sm text-gray-600 font-light hidden group-hover:block transition-all duration-300">
+                            Peony & summer bouquets, fresh from the farm<br>Limited spots available
+                        </p>
+                    </div>
+                </div>
+            </a>
 
             <!-- Category: DIY Buckets -->
             <a href="diy-buckets.html" id="diy"
@@ -369,6 +394,7 @@
                 <div class="text-center md:text-right">
                     <h4 class="uppercase tracking-widest text-xs font-semibold text-farm-green mb-6">Explore</h4>
                     <ul class="space-y-2">
+                        <li><a href="bouquet-subscriptions.html" class="text-gray-600 font-light hover:text-farm-accent transition-colors">Bouquet Subscriptions</a></li>
                         <li><a href="wholesale-flowers.html"
                                 class="text-gray-600 font-light hover:text-farm-accent transition-colors">Wholesale
                                 Flowers</a>

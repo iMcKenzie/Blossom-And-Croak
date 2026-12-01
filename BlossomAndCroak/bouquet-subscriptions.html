@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouquet Subscriptions | Peony & Summer Flowers | Blossom & Croak, Ontario</title>
+    <meta name="description" content="Farm-fresh bouquet subscriptions from Blossom & Croak in Northumberland County, Ontario. Peony and summer bouquet subscriptions with farm pickup or delivery to Warkworth, Campbellford, Brighton and area. Limited spots. Gift cards available.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'farm-green': '#9E606F',
+                        'farm-light': '#F4E9E8',
+                        'farm-accent': '#D58A94',
+                        'soft-pink': '#C88D94',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #fff;
+            border: 1px solid rgba(158, 96, 111, 0.3);
+            color: #9E606F;
+        }
+
+        .field:focus {
+            outline: none;
+            border-color: #D58A94;
+        }
+
+        .field::placeholder {
+            color: #9ca3af;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body class="bg-farm-light text-farm-green font-sans antialiased selection:bg-farm-green selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-farm-light/95 backdrop-blur-sm border-b border-farm-green/10 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html"
+                        class="font-serif text-3xl italic font-semibold tracking-wider text-farm-green hover:opacity-80 transition-opacity">
+                        Blossom & Croak
+                    </a>
+                </div>
+
+                <div class="hidden xl:flex items-center space-x-5 ml-8">
+                    <a href="bouquet-subscriptions.html"
+                        class="text-sm uppercase tracking-widest text-farm-accent font-semibold transition-colors">Subscriptions</a>
+                    <a href="wholesale-flowers.html"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">Wholesale
+                        Flowers</a>
+                    <a href="diy-buckets.html"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">DIY
+                        Buckets</a>
+                    <a href="weddings.html"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">Weddings</a>
+                    <a href="markets.html"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">Markets</a>
+                    <a href="where-to-find.html"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">Find
+                        Flowers</a>
+                    <a href="index.html#about"
+                        class="text-sm uppercase tracking-widest hover:text-farm-accent transition-colors">About</a>
+                    <a href="https://www.instagram.com/blossomandcroak/" target="_blank" rel="noopener noreferrer"
+                        class="text-farm-green hover:text-farm-accent transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <div class="xl:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-farm-green hover:text-farm-accent focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-farm-light border-t border-farm-green/10 absolute w-full">
+            <div class="px-4 pt-2 pb-8 space-y-4 flex flex-col items-center text-center">
+                <a href="bouquet-subscriptions.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl text-farm-accent"
+                    onclick="closeMenu()">Bouquet Subscriptions</a>
+                <a href="wholesale-flowers.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">Wholesale Flowers</a>
+                <a href="diy-buckets.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">DIY Buckets</a>
+                <a href="weddings.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">Weddings</a>
+                <a href="markets.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">Markets</a>
+                <a href="where-to-find.html"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">Where to Find Flowers</a>
+                <a href="index.html#about"
+                    class="block px-3 py-2 text-base font-serif italic text-2xl hover:text-farm-accent"
+                    onclick="closeMenu()">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="relative pt-48 pb-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="block text-farm-accent uppercase tracking-[0.3em] text-sm md:text-base mb-4">Fresh from the
+                Farm</span>
+            <h1 class="text-5xl md:text-7xl font-serif text-farm-green italic mb-8">
+                Bouquet Subscriptions
+            </h1>
+            <p class="text-lg text-gray-600 leading-relaxed font-light max-w-2xl mx-auto mb-6">
+                Three Fridays of farm-fresh flowers, cut at their peak and gathered into a bouquet just for you.
+                Treat yourself, or give the gift of flowers to someone who has everything.
+            </p>
+            <span
+                class="inline-flex items-center gap-2 px-4 py-2 bg-white text-farm-accent text-xs uppercase tracking-widest font-semibold shadow">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Limited spots available
+            </span>
+        </div>
+    </header>
+
+    <!-- Subscription options -->
+    <section class="max-w-6xl mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <!-- Peony -->
+            <div class="bg-white shadow-lg border border-farm-green/5 flex flex-col">
+                <img src="Images/diy-bucket-blooms.jpg"
+                    alt="Soft pink and white farm-fresh bouquet from Blossom and Croak flower farm"
+                    class="w-full h-80 object-cover">
+                <div class="p-8 flex flex-col flex-1">
+                    <span class="text-farm-accent uppercase tracking-widest text-xs font-semibold">June</span>
+                    <h2 class="font-serif text-4xl italic text-farm-green mt-1 mb-4">Peony Subscription</h2>
+                    <p class="text-gray-600 font-light leading-relaxed mb-6">
+                        Celebrate the fleeting peony season! Each bouquet features at least five lush peonies,
+                        paired with seasonal blooms and greenery.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="calendar" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
+                            <p class="text-gray-600 font-light">3 bouquets, every Friday in June</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="flower-2" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
+                            <p class="text-gray-600 font-light">A minimum of 5 peonies in every bouquet</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="cloud-sun" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
+                            <p class="text-gray-600 font-light">Start date depends on the weather — peonies bloom when
+                                they're ready, and we'll let you know as soon as they are!</p>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="grid grid-cols-2 border-t border-farm-green/10 pt-6 mb-6 text-center">
+                            <div>
+                                <p class="font-serif text-3xl italic text-farm-green">$110</p>
+                                <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Farm pickup</p>
+                            </div>
+                            <div class="border-l border-farm-green/10">
+                                <p class="font-serif text-3xl italic text-farm-green">$140</p>
+                                <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Delivery</p>
+                            </div>
+                        </div>
+                        <a href="#request" onclick="choosePlan('peony')"
+                            class="block text-center px-8 py-4 bg-farm-green text-white uppercase tracking-widest text-sm font-semibold hover:bg-farm-accent transition-colors shadow-lg">
+                            Request a Spot
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summer -->
+            <div class="bg-white shadow-lg border border-farm-green/5 flex flex-col">
+                <img src="Images/marketbunch.jpeg"
+                    alt="Colourful mixed summer bouquets from Blossom and Croak flower farm"
+                    class="w-full h-80 object-cover">
+                <div class="p-8 flex flex-col flex-1">
+                    <span class="text-farm-accent uppercase tracking-widest text-xs font-semibold">July & August</span>
+                    <h2 class="font-serif text-4xl italic text-farm-green mt-1 mb-4">Summer Bouquet Subscription</h2>
+                    <p class="text-gray-600 font-light leading-relaxed mb-6">
+                        A mixed bouquet of the very best of the summer garden — seasonal blooms and foliage,
+                        changing with every harvest.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="calendar" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
+                            <p class="text-gray-600 font-light">3 bouquets, every second Friday in July and August</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="flower" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
+                            <p class="text-gray-600 font-light">A mix of seasonal blooms and foliage</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="repeat" class="w-5 h-5 text-farm-accent mt-0.5 flex-shrink-0"></i>
+                            <p class="text-gray-600 font-light">Flexible — swap a date or pass a bouquet on
+                                (see the fine print below)</p>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="grid grid-cols-2 border-t border-farm-green/10 pt-6 mb-6 text-center">
+                            <div>
+                                <p class="font-serif text-3xl italic text-farm-green">$110</p>
+                                <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Farm pickup</p>
+                            </div>
+                            <div class="border-l border-farm-green/10">
+                                <p class="font-serif text-3xl italic text-farm-green">$140</p>
+                                <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Delivery</p>
+                            </div>
+                        </div>
+                        <a href="#request" onclick="choosePlan('summer')"
+                            class="block text-center px-8 py-4 bg-farm-green text-white uppercase tracking-widest text-sm font-semibold hover:bg-farm-accent transition-colors shadow-lg">
+                            Request a Spot
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-sm text-gray-500 font-light mt-8">
+            <i data-lucide="map-pin" class="w-4 h-4 inline-block text-farm-accent -mt-0.5"></i>
+            Delivery to Warkworth, Campbellford, Brighton and surrounding areas.
+        </p>
+    </section>
+
+    <!-- Fine print -->
+    <section id="fine-print" class="max-w-5xl mx-auto px-4 pb-24 scroll-mt-28">
+        <div class="text-center mb-14">
+            <span class="text-farm-accent uppercase tracking-widest text-sm font-semibold">Good to Know</span>
+            <h2 class="font-serif text-4xl md:text-5xl italic text-farm-green mt-2">The Fine Print</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 shadow-lg border border-farm-green/5">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-farm-accent"></i>
+                    <h3 class="font-serif text-2xl italic text-farm-green">No Two Alike</h3>
+                </div>
+                <p class="text-gray-600 font-light leading-relaxed">
+                    Every bouquet is a designer's-choice mix of whatever is blooming best on the farm that week —
+                    no two Fridays will be the same!
+                </p>
+            </div>
+
+            <div class="bg-white p-8 shadow-lg border border-farm-green/5">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="truck" class="w-6 h-6 text-farm-accent"></i>
+                    <h3 class="font-serif text-2xl italic text-farm-green">Pickup & Delivery</h3>
+                </div>
+                <p class="text-gray-600 font-light leading-relaxed mb-3">
+                    <span class="font-medium text-farm-green">Farm pickup:</span> collect your bouquet at the farm
+                    during our pickup window — we'll send you the times when we confirm your subscription.
+                </p>
+                <p class="text-gray-600 font-light leading-relaxed">
+                    <span class="font-medium text-farm-green">Delivery:</span> no need to be home — we'll leave your
+                    bouquet outside in water. Before you pay, we'll confirm that your address is within our
+                    delivery area.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 shadow-lg border border-farm-green/5">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="repeat" class="w-6 h-6 text-farm-accent"></i>
+                    <h3 class="font-serif text-2xl italic text-farm-green">Swaps & Passing It On</h3>
+                </div>
+                <p class="text-gray-600 font-light leading-relaxed mb-3">
+                    <span class="font-medium text-farm-green">Summer subscription:</span> going away? Swap any date for
+                    another Friday, as long as you let us know at least one week in advance. You can also pass a
+                    bouquet on to someone else — they can pick it up at the farm, or we'll deliver it if they're in
+                    our delivery area.
+                </p>
+                <p class="text-gray-600 font-light leading-relaxed">
+                    <span class="font-medium text-farm-green">Peony subscription:</span> peony season is short and
+                    sweet, so dates can't be swapped — but you're always welcome to pass a bouquet on to someone else.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 shadow-lg border border-farm-green/5">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="clock" class="w-6 h-6 text-farm-accent"></i>
+                    <h3 class="font-serif text-2xl italic text-farm-green">Missed Pickups</h3>
+                </div>
+                <p class="text-gray-600 font-light leading-relaxed">
+                    Fresh flowers can't wait, so we're unable to hold, refund or reschedule a bouquet that isn't
+                    picked up during the pickup window. If you can't make it, why not pass it on to a friend?
+                </p>
+            </div>
+
+            <div class="bg-white p-8 shadow-lg border border-farm-green/5">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="sprout" class="w-6 h-6 text-farm-accent"></i>
+                    <h3 class="font-serif text-2xl italic text-farm-green">Cancellations & Refunds</h3>
+                </div>
+                <p class="text-gray-600 font-light leading-relaxed">
+                    We plan our planting around every subscription, so subscriptions can't be cancelled once paid.
+                    Farming is at the mercy of Mother Nature, though — if weather or a crop failure means we can't
+                    deliver, you'll receive a full or partial refund.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 shadow-lg border border-farm-green/5">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="gift" class="w-6 h-6 text-farm-accent"></i>
+                    <h3 class="font-serif text-2xl italic text-farm-green">Gifting</h3>
+                </div>
+                <p class="text-gray-600 font-light leading-relaxed">
+                    A bouquet subscription makes a wonderful gift for someone who has everything! Just let us know
+                    in the form below and we'll email you a printable gift card to give in person.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request form -->
+    <section id="request" class="max-w-3xl mx-auto px-4 pb-24 scroll-mt-28">
+        <div class="bg-white p-8 md:p-12 shadow-lg border border-farm-green/5">
+            <div class="text-center mb-10">
+                <span class="text-farm-accent uppercase tracking-widest text-sm font-semibold">Join Us This Season</span>
+                <h2 class="font-serif text-4xl md:text-5xl italic text-farm-green mt-2 mb-4">Request a Subscription</h2>
+                <p class="text-gray-600 font-light max-w-lg mx-auto">
+                    Fill in the form and Emma will be in touch to confirm your spot. No payment now — once your
+                    request is reviewed, we'll email you e-transfer instructions.
+                </p>
+            </div>
+
+            <form id="request-form" class="space-y-8" novalidate>
+                <!-- Honeypot -->
+                <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"
+                    class="hidden" aria-hidden="true">
+
+                <!-- Subscription -->
+                <div>
+                    <span class="field-label">Which subscription? *</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-4 border border-farm-green/20 cursor-pointer hover:border-farm-accent">
+                            <input type="radio" name="plan" value="peony" class="accent-farm-green w-4 h-4">
+                            <span class="text-gray-700">Peony Subscription <span class="text-gray-400 text-sm">· June</span></span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border border-farm-green/20 cursor-pointer hover:border-farm-accent">
+                            <input type="radio" name="plan" value="summer" class="accent-farm-green w-4 h-4">
+                            <span class="text-gray-700">Summer Bouquets <span class="text-gray-400 text-sm">· July & Aug</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="space-y-4">
+                    <span class="field-label">Your details</span>
+                    <input id="name" type="text" placeholder="Your name *" maxlength="100" class="field" autocomplete="name">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input id="email" type="email" placeholder="Email *" maxlength="200" class="field" autocomplete="email">
+                        <input id="phone" type="tel" placeholder="Phone *" maxlength="40" class="field" autocomplete="tel">
+                    </div>
+                </div>
+
+                <!-- Gift -->
+                <div>
+                    <span class="field-label">Is this a gift? *</span>
+                    <div class="flex gap-6">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                            <input type="radio" name="gift" value="no" class="accent-farm-green w-4 h-4"> No, it's for me
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                            <input type="radio" name="gift" value="yes" class="accent-farm-green w-4 h-4"> Yes, it's a gift
+                        </label>
+                    </div>
+                    <div id="gift-fields" class="hidden mt-4 p-6 bg-farm-light/60 space-y-4">
+                        <input id="recipient-name" type="text" placeholder="Recipient's name *" maxlength="100" class="field">
+                        <input id="recipient-contact" type="text" placeholder="Recipient's email or phone *" maxlength="200" class="field">
+                        <label class="flex items-start gap-3 cursor-pointer text-gray-700">
+                            <input id="gift-card" type="checkbox" class="accent-farm-green w-4 h-4 mt-1">
+                            <span>Please email me a printable gift card to give in person</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pickup / delivery -->
+                <div>
+                    <span class="field-label">Pickup or delivery? *</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-4 border border-farm-green/20 cursor-pointer hover:border-farm-accent">
+                            <input type="radio" name="method" value="pickup" class="accent-farm-green w-4 h-4">
+                            <span class="text-gray-700">Farm pickup <span class="text-gray-400 text-sm">· $110</span></span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border border-farm-green/20 cursor-pointer hover:border-farm-accent">
+                            <input type="radio" name="method" value="delivery" class="accent-farm-green w-4 h-4">
+                            <span class="text-gray-700">Delivery <span class="text-gray-400 text-sm">· $140</span></span>
+                        </label>
+                    </div>
+                    <div id="delivery-fields" class="hidden mt-4 p-6 bg-farm-light/60 space-y-4">
+                        <input id="address" type="text" placeholder="Delivery address *" maxlength="300" class="field" autocomplete="street-address">
+                        <textarea id="instructions" rows="2" maxlength="500" class="field resize-none"
+                            placeholder="Delivery instructions (optional) — e.g. leave by the side door"></textarea>
+                        <p class="text-xs text-gray-500">We deliver to Warkworth, Campbellford, Brighton and surrounding
+                            areas — we'll confirm your address is within our area before you pay.</p>
+                    </div>
+                </div>
+
+                <!-- Heard about us -->
+                <div>
+                    <label for="heard-from" class="field-label">How did you hear about us?</label>
+                    <select id="heard-from" class="field">
+                        <option value="">Choose one…</option>
+                        <option>Instagram</option>
+                        <option>Facebook</option>
+                        <option>Farmers' market</option>
+                        <option>Friend or family</option>
+                        <option>Google search</option>
+                        <option>Wedding or event</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label for="notes" class="field-label">Anything else we should know?</label>
+                    <textarea id="notes" rows="3" maxlength="1000" class="field resize-none"
+                        placeholder="Optional"></textarea>
+                </div>
+
+                <!-- Agreement -->
+                <label class="flex items-start gap-3 cursor-pointer text-gray-700">
+                    <input id="agree" type="checkbox" class="accent-farm-green w-4 h-4 mt-1">
+                    <span>I have read and agree to <a href="#fine-print" class="underline hover:text-farm-accent">the fine
+                            print</a>. *</span>
+                </label>
+
+                <p id="form-error" class="hidden text-sm text-red-500"></p>
+
+                <button type="submit" id="submit-btn"
+                    class="w-full px-8 py-4 bg-farm-green text-white uppercase tracking-widest text-sm font-semibold hover:bg-farm-accent transition-colors shadow-lg disabled:opacity-50">
+                    Send My Request
+                </button>
+                <p class="text-xs text-gray-400 text-center">No payment now · Limited spots available</p>
+            </form>
+
+            <!-- Success -->
+            <div id="form-success" class="hidden text-center py-8">
+                <i data-lucide="check-circle-2" class="w-14 h-14 mx-auto text-farm-accent mb-6"></i>
+                <h3 class="font-serif text-3xl italic text-farm-green mb-4">Thank you!</h3>
+                <p class="text-gray-600 font-light max-w-md mx-auto">
+                    We've received your request and sent a confirmation to your email. Emma will be in touch soon to
+                    confirm your spot and send e-transfer payment instructions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-4xl mx-auto px-4 pb-24">
+        <div class="bg-white p-12 text-center shadow-lg border border-farm-green/5">
+            <h3 class="text-4xl font-serif italic text-farm-green mb-4">Questions?</h3>
+            <p class="text-gray-600 mb-8 max-w-lg mx-auto">We'd love to hear from you! Send us an email and we'll
+                help you choose the perfect subscription.</p>
+            <a href="mailto:blossomandcroak@gmail.com?subject=Bouquet%20Subscriptions"
+                class="inline-block px-10 py-4 bg-farm-green text-white uppercase tracking-widest text-sm font-semibold hover:bg-farm-accent transition-colors transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                Get in Touch
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-farm-light border-t border-farm-green/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div class="text-center md:text-left">
+                    <h4 class="uppercase tracking-widest text-xs font-semibold text-farm-green mb-6">Contact</h4>
+                    <p class="text-gray-600 font-light mb-1">Emma</p>
+                    <p class="text-gray-600 font-light mb-2">blossomandcroak@gmail.com</p>
+                </div>
+
+                <div class="text-center flex flex-col items-center justify-center">
+                    <a href="index.html" class="font-serif text-2xl italic font-semibold text-farm-green mb-4">Blossom &
+                        Croak</a>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/blossomandcroak/" target="_blank"
+                            class="text-gray-400 hover:text-farm-accent transition-colors">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <h4 class="uppercase tracking-widest text-xs font-semibold text-farm-green mb-6">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="bouquet-subscriptions.html" class="text-farm-accent font-semibold">Bouquet Subscriptions</a></li>
+                        <li><a href="wholesale-flowers.html" class="text-gray-600 font-light hover:text-farm-accent transition-colors">Wholesale Flowers</a></li>
+                        <li><a href="diy-buckets.html" class="text-gray-600 font-light hover:text-farm-accent transition-colors">DIY Buckets</a></li>
+                        <li><a href="weddings.html"
+                                class="text-gray-600 font-light hover:text-farm-accent transition-colors">Weddings</a>
+                        </li>
+                        <li><a href="markets.html"
+                                class="text-gray-600 font-light hover:text-farm-accent transition-colors">Markets</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-farm-green/10 pt-8 text-center">
+                <p class="text-xs text-gray-400 font-light">&copy; 2026 Blossom & Croak Flower Farm. All rights
+                    reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        function closeMenu() {
+            menu.classList.add('hidden');
+        }
+
+        // ---------------- Subscription request form ----------------
+        const $ = (id) => document.getElementById(id);
+        const checked = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+        function choosePlan(plan) {
+            const radio = document.querySelector(`input[name="plan"][value="${plan}"]`);
+            if (radio) radio.checked = true;
+        }
+
+        function toggleSections() {
+            $('gift-fields').classList.toggle('hidden', checked('gift') !== 'yes');
+            $('delivery-fields').classList.toggle('hidden', checked('method') !== 'delivery');
+        }
+        document.querySelectorAll('input[name="gift"], input[name="method"]')
+            .forEach((el) => el.addEventListener('change', toggleSections));
+
+        function showError(message) {
+            const el = $('form-error');
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        $('request-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            $('form-error').classList.add('hidden');
+
+            const data = {
+                website: $('website').value,
+                plan: checked('plan'),
+                name: $('name').value.trim(),
+                email: $('email').value.trim(),
+                phone: $('phone').value.trim(),
+                isGift: checked('gift') === 'yes',
+                recipientName: $('recipient-name').value.trim(),
+                recipientContact: $('recipient-contact').value.trim(),
+                giftCard: $('gift-card').checked,
+                method: checked('method'),
+                address: $('address').value.trim(),
+                instructions: $('instructions').value.trim(),
+                heardFrom: $('heard-from').value,
+                notes: $('notes').value.trim(),
+                agreed: $('agree').checked,
+            };
+
+            if (!data.plan) return showError('Please choose a subscription.');
+            if (!data.name || !data.email || !data.phone) return showError('Please add your name, email and phone number.');
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return showError('Please check your email address.');
+            if (!checked('gift')) return showError('Please let us know whether this is a gift.');
+            if (data.isGift && (!data.recipientName || !data.recipientContact)) return showError("Please add the recipient's name and contact details.");
+            if (!data.method) return showError('Please choose pickup or delivery.');
+            if (data.method === 'delivery' && !data.address) return showError('Please add the delivery address.');
+            if (!data.agreed) return showError('Please confirm you agree to the fine print.');
+
+            const submitBtn = $('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending…';
+            try {
+                const res = await fetch('/api/subscription-request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(body.error || 'Something went wrong — please try again.');
+                $('request-form').classList.add('hidden');
+                $('form-success').classList.remove('hidden');
+                lucide.createIcons();
+                $('request').scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                showError(err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send My Request';
+            }
+        });
+    </script>
+</body>
+
+</html>
