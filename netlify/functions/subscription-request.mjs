@@ -162,7 +162,7 @@ async function confirmCustomer(r) {
     `  - ${PLANS[r.plan]}`,
     `  - ${PRICES[r.method]}`,
     r.isGift ? `  - A gift for ${r.recipientName}` : null,
-    r.method === "pickup" ? `  - Farm pickup is on Fridays between 3pm and 6pm` : null,
+    r.method === "pickup" ? `  - Pickup is at our farmstand, close to Codrington, on Fridays between 3pm and 6pm` : null,
     ``,
     `What happens next: Emma will review your request${r.method === "delivery" ? ", confirm that the address is within our delivery area," : ""}`,
     `and email you e-transfer payment instructions. Your spot is confirmed once`,
